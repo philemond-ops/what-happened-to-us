@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mago Island: Displacement, Plantation Era, and Unresolved Claims — What Happened to Us</title>
+    <style>
+      :root {
+        color-scheme: light;
+
+        /* Bold palette (inspired by Pacific colors, without references) */
+        --p1: #0a2342; /* deep navy */
+        --p2: #0066ff; /* ocean blue */
+        --p3: #00b3b8; /* teal */
+        --p4: #00d084; /* sea green */
+        --p5: #22c55e; /* fresh green */
+        --p6: #ffd60a; /* sun yellow */
+        --p7: #ff7a18; /* warm orange */
+        --p8: #ff3b5c; /* bright red */
+        --p9: #e11d48; /* deep red */
+        --p10: #7c3aed; /* purple */
+        --p11: #4f46e5; /* indigo */
+        --p12: #d946ef; /* magenta */
+        --p13: #0b1320; /* charcoal */
+        --p14: #334155; /* slate */
+        --p15: #e8e2d6; /* sand */
+        --p16: #ffffff; /* white */
+
+        --bg: #f7f7fb;
+        --surface: rgba(255, 255, 255, 0.88);
+        --surface-solid: var(--p16);
+        --text: var(--p13);
+        --muted: rgba(11, 19, 32, 0.72);
+        --border: rgba(11, 19, 32, 0.12);
+        --shadow: 0 18px 60px rgba(11, 19, 32, 0.12);
+        --shadow-soft: 0 12px 30px rgba(11, 19, 32, 0.08);
+        --radius: 18px;
+        --radius-lg: 24px;
+        --accent: var(--p3);
+        --accent-ink: var(--p1);
+        --focus: rgba(0, 179, 184, 0.38);
+        --tap: 44px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          "Apple Color Emoji",
+          "Segoe UI Emoji";
+        line-height: 1.5;
+        color: var(--text);
+        background: radial-gradient(900px 600px at 10% 10%, rgba(0, 179, 184, 0.1), transparent 55%),
+          radial-gradient(900px 600px at 90% 0%, rgba(79, 70, 229, 0.1), transparent 55%),
+          radial-gradient(900px 600px at 50% 110%, rgba(255, 122, 24, 0.08), transparent 60%), var(--bg);
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: rgba(0, 179, 184, 0.38);
+        text-underline-offset: 3px;
+      }
+
+      a:hover {
+        text-decoration-color: rgba(0, 179, 184, 0.7);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: var(--surface-solid);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-soft);
+        transform: translateY(-140%);
+        transition: transform 140ms ease;
+        z-index: 1000;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+
+      .container {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(247, 247, 251, 0.6);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(11, 19, 32, 0.08);
+        transition: box-shadow 160ms ease, background-color 160ms ease;
+      }
+
+      .site-header.scrolled {
+        background: rgba(247, 247, 251, 0.92);
+        box-shadow: 0 10px 30px rgba(11, 19, 32, 0.1);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 64px;
+      }
+
+      .brand {
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        text-decoration: none;
+        color: rgba(11, 19, 32, 0.92);
+        padding: 10px 0;
+      }
+
+      .menu-button {
+        display: none;
+        width: var(--tap);
+        height: var(--tap);
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        border: 1px solid rgba(11, 19, 32, 0.12);
+        background: rgba(255, 255, 255, 0.7);
+        box-shadow: 0 10px 26px rgba(11, 19, 32, 0.08);
+        cursor: pointer;
+      }
+
+      .menu-button svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .nav {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .nav a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: var(--tap);
+        padding: 10px 12px;
+        border-radius: 14px;
+        text-decoration: none;
+        border: 1px solid transparent;
+        background: transparent;
+        color: rgba(11, 19, 32, 0.78);
+        font-weight: 750;
+        font-size: 14px;
+        transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+      }
+
+      .nav a:hover {
+        background: rgba(255, 255, 255, 0.8);
+        border-color: rgba(11, 19, 32, 0.1);
+        transform: translateY(-1px);
+      }
+
+      .nav a:active {
+        transform: translateY(0);
+      }
+
+      .nav-overlay {
+        display: none;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: var(--tap);
+        padding: 12px 14px;
+        border-radius: 16px;
+        border: 1px solid rgba(79, 70, 229, 0.22);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72));
+        color: rgba(11, 19, 32, 0.9);
+        font-weight: 850;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        box-shadow: 0 12px 26px rgba(11, 19, 32, 0.1);
+        transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: rgba(0, 102, 255, 0.35);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.78));
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, var(--p4), var(--p2));
+        border-color: rgba(0, 102, 255, 0.24);
+        color: #ffffff;
+      }
+
+      .btn.primary:hover {
+        background: linear-gradient(135deg, var(--p3), var(--p11));
+      }
+
+      main {
+        padding-bottom: 56px;
+      }
+
+      section {
+        scroll-margin-top: 84px;
+      }
+
+      .hero {
+        position: relative;
+        padding: 34px 0 18px;
+        overflow: clip;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: -120px -80px -120px -80px;
+        background: linear-gradient(120deg, var(--p2), var(--p3), var(--p12), var(--p6));
+        background-size: 220% 220%;
+        filter: blur(16px);
+        animation: heroGradient 18s ease-in-out infinite;
+        opacity: 0.62;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(900px 400px at 20% 20%, rgba(255, 255, 255, 0.8), transparent 60%),
+          radial-gradient(700px 380px at 80% 0%, rgba(255, 255, 255, 0.7), transparent 55%);
+        pointer-events: none;
+      }
+
+      @keyframes heroGradient {
+        0% {
+          background-position: 0% 40%;
+        }
+        50% {
+          background-position: 100% 60%;
+        }
+        100% {
+          background-position: 0% 40%;
+        }
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 16px;
+        align-items: stretch;
+      }
+
+      .hero-card {
+        background: var(--surface);
+        border: 1px solid rgba(11, 19, 32, 0.12);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        padding: clamp(18px, 4vw, 30px);
+      }
+
+      body[data-page="article"] .hero h1 {
+        margin: 0;
+        font-size: clamp(28px, 5vw, 48px);
+        letter-spacing: -0.04em;
+        line-height: 1.08;
+      }
+
+      .kicker {
+        margin: 0 0 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        font-weight: 950;
+        color: rgba(11, 19, 32, 0.72);
+      }
+
+      .kicker::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--p3);
+        box-shadow: 0 0 0 4px rgba(0, 179, 184, 0.18);
+      }
+
+      .hero-lead {
+        margin: 12px 0 0;
+        max-width: 80ch;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .content-note {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 122, 24, 0.35);
+        background: rgba(255, 122, 24, 0.1);
+        color: rgba(11, 19, 32, 0.86);
+        font-weight: 800;
+      }
+
+      .notice-card {
+        display: grid;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(11, 19, 32, 0.12);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        padding: clamp(16px, 3vw, 22px);
+      }
+
+      .notice-title {
+        margin: 0;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(11, 19, 32, 0.7);
+        font-weight: 900;
+      }
+
+      .notice-card p {
+        margin: 0;
+        color: rgba(11, 19, 32, 0.72);
+        font-size: 14px;
+      }
+
+      .key-points {
+        margin: 0;
+        padding-left: 18px;
+        color: rgba(11, 19, 32, 0.78);
+        display: grid;
+        gap: 10px;
+      }
+
+      .cta-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+
+      .wave {
+        height: 34px;
+        overflow: hidden;
+        color: var(--wave-color, var(--p3));
+      }
+
+      .wave svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .wave path {
+        fill: currentColor;
+        opacity: 0.16;
+      }
+
+      .wave.flip svg {
+        transform: scaleX(-1);
+      }
+
+      .section {
+        padding: 18px 0;
+      }
+
+      .panel {
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(11, 19, 32, 0.12);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        padding: clamp(16px, 3vw, 22px);
+      }
+
+      .section-head {
+        display: grid;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        position: relative;
+        padding-left: 14px;
+        padding-bottom: 10px;
+      }
+
+      .section-head h2::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.2em;
+        bottom: 0.6em;
+        width: 5px;
+        border-radius: 999px;
+        background: var(--section-accent, var(--p3));
+      }
+
+      .section-head h2::after {
+        content: "";
+        position: absolute;
+        left: 14px;
+        bottom: 2px;
+        height: 4px;
+        width: min(96px, 55%);
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--section-accent, var(--p3)), transparent);
+        opacity: 0.9;
+      }
+
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 80ch;
+      }
+
+      .prose p {
+        margin: 10px 0 0;
+        color: rgba(11, 19, 32, 0.78);
+        max-width: 80ch;
+      }
+
+      .media-grid {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      figure {
+        margin: 0;
+      }
+
+      .figure {
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(11, 19, 32, 0.12);
+        border-radius: var(--radius);
+        box-shadow: 0 14px 34px rgba(11, 19, 32, 0.08);
+        overflow: hidden;
+      }
+
+      .figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+        background: rgba(232, 226, 214, 0.35);
+      }
+
+      figcaption {
+        padding: 10px 12px 12px;
+        font-size: 13px;
+        color: rgba(11, 19, 32, 0.62);
+      }
+
+      .subhead {
+        margin: 18px 0 0;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      ul.links {
+        margin: 12px 0 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 10px;
+        color: rgba(11, 19, 32, 0.78);
+      }
+
+      .site-footer {
+        padding: 28px 0 12px;
+        color: rgba(11, 19, 32, 0.62);
+        font-weight: 700;
+      }
+
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 820px) {
+        .menu-button {
+          display: inline-flex;
+        }
+
+        .nav-overlay {
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: rgba(11, 19, 32, 0.32);
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 160ms ease;
+          z-index: 90;
+        }
+
+        body.menu-open .nav-overlay {
+          opacity: 1;
+          pointer-events: auto;
+        }
+
+        .nav {
+          position: fixed;
+          top: 68px;
+          left: 12px;
+          right: 12px;
+          display: grid;
+          gap: 6px;
+          padding: 10px;
+          border-radius: 18px;
+          background: rgba(255, 255, 255, 0.95);
+          border: 1px solid rgba(11, 19, 32, 0.14);
+          box-shadow: 0 18px 60px rgba(11, 19, 32, 0.18);
+          transform: translateY(-10px);
+          opacity: 0;
+          pointer-events: none;
+          z-index: 99;
+        }
+
+        .nav[data-open="true"] {
+          opacity: 1;
+          transform: translateY(0);
+          pointer-events: auto;
+        }
+
+        .nav a {
+          justify-content: flex-start;
+          width: 100%;
+          background: rgba(255, 255, 255, 0.7);
+          border-color: rgba(11, 19, 32, 0.08);
+        }
+
+        .media-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .hero::before {
+          animation: none;
+        }
+
+        .nav a,
+        .btn {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body data-page="article">
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="index.html">What Happened to Us</a>
+
+        <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Open menu</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <nav class="nav" id="site-nav" aria-label="Article" data-open="false">
+          <a href="index.html">Back to home</a>
+          <a href="#where">Where</a>
+          <a href="#plantation">Plantation</a>
+          <a href="#displacement">Displacement</a>
+          <a href="#violence">Claims</a>
+          <a href="#ownership">Ownership</a>
+          <a href="#why">Why it matters</a>
+          <a href="#sources">Sources</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="nav-overlay" id="nav-overlay" hidden></div>
+
+    <main id="content">
+      <section class="hero" aria-label="Article intro">
+        <div class="container hero-inner">
+          <div class="hero-card">
+            <div class="kicker">Feature story</div>
+            <h1>Mago Island: Displacement, Plantation Era, and Unresolved Claims</h1>
+            <p class="hero-lead">
+              This page summarises what is described in public sources about Mago Island’s plantation-era economy and
+              modern disputes. Where allegations or details cannot be independently verified from the sources listed
+              below, we label them clearly and avoid presenting them as fact.
+            </p>
+            <div class="content-note">Content note: This article discusses displacement and violence.</div>
+            <div class="cta-row">
+              <a class="btn" href="index.html#featured">Back to home</a>
+              <a class="btn primary" href="index.html#contribute">Contribute sources</a>
+            </div>
+          </div>
+
+          <aside class="notice-card" aria-label="Key points">
+            <p class="notice-title">Key points</p>
+            <ul class="key-points">
+              <li>Mago is an island in the Lau group, near Vanua Balavu (context maps below).</li>
+              <li>Sources describe plantation activity in the late 19th century, including cotton and later sugar.</li>
+              <li>Reputable reporting describes legal grievances and protests in the mid-2000s about land rights.</li>
+              <li>Some violence claims are reported by mainstream outlets; additional allegations circulate online and remain unverified.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <div class="wave" aria-hidden="true" style="--wave-color: var(--p2)">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+          <path d="M0,22 C150,58 350,2 600,30 C850,58 1050,10 1200,36 L1200,60 L0,60 Z"></path>
+        </svg>
+      </div>
+
+      <section id="where" class="section" aria-label="Where is Mago" style="--section-accent: var(--p2)">
+        <div class="container">
+          <div class="panel prose">
+            <div class="section-head">
+              <h2>Where is Mago?</h2>
+              <p>Location context for readers who are starting from scratch.</p>
+            </div>
+
+            <p>
+              Mago is an island in the Lau group. It sits in the wider Lau region near Vanua Balavu; Namalata is a
+              village on Vanua Balavu that appears in local context reporting and community discussions.
+            </p>
+
+            <div class="media-grid" aria-label="Map and satellite images">
+              <figure class="figure">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/LauIslandsMap.JPG"
+                  alt="Map of the Lau Islands."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  Lau Islands map (context). Wikimedia Commons —
+                  <a href="https://commons.wikimedia.org/wiki/File:LauIslandsMap.JPG" target="_blank" rel="noopener noreferrer"
+                    >file page</a
+                  >.
+                </figcaption>
+              </figure>
+
+              <figure class="figure">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Mago-Fiji%20(NASA%20Geocover%202000).jpg"
+                  alt="Satellite image of Mago (NASA Geocover 2000)."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>
+                  Satellite view (NASA Geocover 2000). Wikimedia Commons —
+                  <a
+                    href="https://commons.wikimedia.org/wiki/File:Mago-Fiji_(NASA_Geocover_2000).jpg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    >file page</a
+                  >.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="wave flip" aria-hidden="true" style="--wave-color: var(--p4)">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+          <path d="M0,22 C150,58 350,2 600,30 C850,58 1050,10 1200,36 L1200,60 L0,60 Z"></path>
+        </svg>
+      </div>
+
+      <section id="plantation" class="section" aria-label="Plantation economy" style="--section-accent: var(--p4)">
+        <div class="container">
+          <div class="panel prose">
+            <div class="section-head">
+              <h2>Plantation economy (1860s–1890s)</h2>
+              <p>What public sources say about plantations and a mill on Mago.</p>
+            </div>
+
+            <p>
+              Public sources describe plantation activity on Mago during the late 19th century. For example, Wikipedia’s
+              overview notes that the Ryder brothers ran a cotton plantation on the island in the 1860s, and later
+              descriptions include a shift to sugar production and a mill.
+            </p>
+            <p>
+              A Cambridge Museum of Archaeology and Anthropology (MAA) collection record for a photograph from 1884
+              depicts cane being loaded on a plantation on Mago and is used in discussions of the period to support
+              that a mill was operating by 1884. Wikipedia also reports that the mill was shut down and dismantled in
+              1895.
+            </p>
+
+            <figure class="figure" style="margin-top: 14px">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Mago%20island1884.jpg"
+                alt="Loading cane on a plantation, Mago Island (1884)."
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                “Mago island1884.jpg” (loading cane on plantation). Wikimedia Commons —
+                <a href="https://commons.wikimedia.org/wiki/File:Mago_island1884.jpg" target="_blank" rel="noopener noreferrer"
+                  >file page</a
+                >.
+              </figcaption>
+            </figure>
+
+            <p>
+              Note: Some academic discussions may be paywalled. A commonly cited JSTOR reference is listed in the
+              Sources section below for readers who have access.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="wave" aria-hidden="true" style="--wave-color: var(--p10)">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+          <path d="M0,22 C150,58 350,2 600,30 C850,58 1050,10 1200,36 L1200,60 L0,60 Z"></path>
+        </svg>
+      </div>
+
+      <section id="displacement" class="section" aria-label="Displacement and grievance" style="--section-accent: var(--p10)">
+        <div class="container">
+          <div class="panel prose">
+            <div class="section-head">
+              <h2>Displacement and community grievance (reported)</h2>
+              <p>How reputable reporting has described land-rights concerns and protest.</p>
+            </div>
+
+            <p>
+              Reporting in the mid-2000s describes grievances raised by descendants of people identified as original
+              inhabitants, including plans for legal action and public objections around ownership and access. RNZ
+              reported in 2005 that Mago islanders were planning legal action to regain the island. The Guardian also
+              reported in 2005 on the sale and objections connected to it.
+            </p>
+            <p>
+              This site does not attempt to adjudicate contested legal claims. Instead, we summarise what those reports
+              say, and encourage readers to consult the original reporting and documentation where available.
+            </p>
+
+            <figure class="figure" style="margin-top: 14px">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Namalata%20Village%2C%20Vanua%20Balavu%2C%20Fiji%201977.jpg"
+                alt="Namalata Village, Vanua Balavu (1977), a nearby community context image."
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Namalata Village, Vanua Balavu (1977) — community context image. Wikimedia Commons —
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Namalata_Village,_Vanua_Balavu,_Fiji_1977.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >file page</a
+                >.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <div class="wave flip" aria-hidden="true" style="--wave-color: var(--p7)">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+          <path d="M0,22 C150,58 350,2 600,30 C850,58 1050,10 1200,36 L1200,60 L0,60 Z"></path>
+        </svg>
+      </div>
+
+      <section id="violence" class="section" aria-label="Violence claims" style="--section-accent: var(--p7)">
+        <div class="container">
+          <div class="panel prose">
+            <div class="section-head">
+              <h2>Violence claims and what can/can’t be verified</h2>
+              <p>We separate mainstream reporting from unverified online allegations.</p>
+            </div>
+
+            <h3 class="subhead">A) What reputable reporting says</h3>
+            <p>
+              Some mainstream reporting includes serious claims about violence connected to Mago’s history. For example,
+              a Fiji Sun article about descendants and an apology reports accounts that people hid in a cave and were
+              killed. We present this as reporting of an account, not as independently verified fact.
+            </p>
+
+            <h3 class="subhead">B) Claims circulating online</h3>
+            <p>
+              Detailed allegations also circulate online (including claims about caves containing remains, specific
+              timeframes such as WWII, and cover-up narratives). These are best treated as unverified online allegations.
+              We have not found publicly accessible independent documentation confirming these details yet.
+            </p>
+            <p>
+              If you have primary sources—letters, court records, land title documents, museum records, or other
+              verifiable documentation—please consider sharing them via the home page Contribute form so this project
+              can improve its accuracy and transparency.
+              (<a href="index.html#contribute">Contribute</a>)
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <div class="wave" aria-hidden="true" style="--wave-color: var(--p8)">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+          <path d="M0,22 C150,58 350,2 600,30 C850,58 1050,10 1200,36 L1200,60 L0,60 Z"></path>
+        </svg>
+      </div>
+
+      <section id="ownership" class="section" aria-label="Ownership changes" style="--section-accent: var(--p8)">
+        <div class="container">
+          <div class="panel prose">
+            <div class="section-head">
+              <h2>Ownership changes in the modern era (reported)</h2>
+              <p>What 2005-era reporting described about sale, approval, and controversy.</p>
+            </div>
+
+            <p>
+              Mainstream reporting describes an ownership change in 2005, including the reported purchase of Mago by
+              actor Mel Gibson from a Japanese company. The Guardian reported on the sale approval and objections, and
+              RNZ reported on planned legal action and grievances raised by Mago islanders.
+            </p>
+            <p>
+              Because this history intersects with land rights, community memory, and legal processes, we treat it as
+              “reported” and encourage reading the original reporting in full.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="why" class="section" aria-label="Why this matters" style="--section-accent: var(--p3)">
+        <div class="container">
+          <div class="panel prose">
+            <div class="section-head">
+              <h2>Why this matters</h2>
+              <p>Education, remembrance, and healing require careful sourcing and calm language.</p>
+            </div>
+
+            <p>
+              Stories about displacement and contested history can be painful, especially when they involve land, family,
+              and identity. Learning responsibly means acknowledging what is reported, recognising what remains unclear,
+              and making room for community-led documentation and correction.
+            </p>
+            <p>
+              This project aims to support healing by making information easier to find, carefully sourced, and clearly
+              labelled when uncertain—without sensationalising harm.
+            </p>
+
+            <div class="cta-row" style="margin-top: 18px">
+              <a class="btn" href="index.html">Back to home</a>
+              <a class="btn primary" href="index.html#contribute">Contribute sources</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sources" class="section" aria-label="Sources and image credits" style="--section-accent: var(--p2)">
+        <div class="container">
+          <div class="panel prose">
+            <div class="section-head">
+              <h2>Sources &amp; image credits</h2>
+              <p>Links for verification and further reading.</p>
+            </div>
+
+            <h3 class="subhead">Sources</h3>
+            <ul class="links">
+              <li>
+                <a href="https://en.wikipedia.org/wiki/Mago_Island" target="_blank" rel="noopener noreferrer"
+                  >Wikipedia: Mago Island</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.rnz.co.nz/international/pacific-news/153674/mago-islanders-planning-legal-action-to-regain-their-island"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >RNZ: “Mago islanders planning legal action to regain their island” (2005)</a
+                >
+              </li>
+              <li>
+                <a href="https://www.theguardian.com/world/2005/mar/03/film.fiji" target="_blank" rel="noopener noreferrer"
+                  >The Guardian: sale approval/challenge reporting (2005)</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://fijisun.com.fj/news/nation/please-forgive-us-borron-clan-apologise-for-ancestors-actions"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Fiji Sun: “Please forgive us…” (descendants/apology; includes reported violence account)</a
+                >
+              </li>
+              <li>
+                <a href="https://collections.maa.cam.ac.uk/photographs/393060/" target="_blank" rel="noopener noreferrer"
+                  >Cambridge MAA collection entry (393060)</a
+                >
+              </li>
+              <li>
+                <a href="https://www.jstor.org/stable/25169577" target="_blank" rel="noopener noreferrer"
+                  >JSTOR reference (academic; paywalled)</a
+                >
+              </li>
+            </ul>
+
+            <h3 class="subhead">Images (Wikimedia Commons)</h3>
+            <ul class="links">
+              <li>
+                <a href="https://commons.wikimedia.org/wiki/File:Mago_island1884.jpg" target="_blank" rel="noopener noreferrer"
+                  >Mago island1884.jpg</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Mago-Fiji_(NASA_Geocover_2000).jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Mago-Fiji (NASA Geocover 2000).jpg</a
+                >
+              </li>
+              <li>
+                <a href="https://commons.wikimedia.org/wiki/File:LauIslandsMap.JPG" target="_blank" rel="noopener noreferrer"
+                  >LauIslandsMap.JPG</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Namalata_Village,_Vanua_Balavu,_Fiji_1977.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Namalata Village, Vanua Balavu, Fiji 1977.jpg</a
+                >
+              </li>
+            </ul>
+
+            <div class="cta-row" style="margin-top: 18px">
+              <a class="btn" href="index.html">Back to home</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="container">What Happened to Us — Built for community learning.</div>
+      </footer>
+    </main>
+
+    <script>
+      (() => {
+        const header = document.querySelector("[data-header]");
+        const menuButton = document.getElementById("menu-button");
+        const nav = document.getElementById("site-nav");
+        const overlay = document.getElementById("nav-overlay");
+
+        const onScroll = () => {
+          header?.classList.toggle("scrolled", window.scrollY > 8);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        const setMenuOpen = (open) => {
+          if (!menuButton || !nav || !overlay) return;
+          menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+          nav.dataset.open = open ? "true" : "false";
+          document.body.classList.toggle("menu-open", open);
+          overlay.hidden = !open;
+        };
+
+        if (menuButton && nav && overlay) {
+          menuButton.addEventListener("click", () => {
+            const open = menuButton.getAttribute("aria-expanded") === "true";
+            setMenuOpen(!open);
+          });
+
+          overlay.addEventListener("click", () => setMenuOpen(false));
+
+          window.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") setMenuOpen(false);
+          });
+
+          nav.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => setMenuOpen(false));
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

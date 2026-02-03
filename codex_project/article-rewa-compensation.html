@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rewa: A documented compensation case — What Happened to Us</title>
+    <style>
+      :root {
+        color-scheme: light;
+        /* Bold palette (inspired by Pacific colors, without references) */
+        --p1: #0a2342; /* deep navy */
+        --p2: #0066ff; /* ocean blue */
+        --p3: #00b3b8; /* teal */
+        --p4: #00d084; /* sea green */
+        --p5: #22c55e; /* fresh green */
+        --p6: #ffd60a; /* sun yellow */
+        --p7: #ff7a18; /* warm orange */
+        --p8: #ff3b5c; /* bright red */
+        --p9: #e11d48; /* deep red */
+        --p10: #7c3aed; /* purple */
+        --p11: #4f46e5; /* indigo */
+        --p12: #d946ef; /* magenta */
+        --p13: #0b1320; /* charcoal */
+        --p14: #334155; /* slate */
+        --p15: #e8e2d6; /* sand */
+        --p16: #ffffff; /* white */
+
+        --bg: #f7f7fb;
+        --surface: rgba(255, 255, 255, 0.88);
+        --surface-solid: var(--p16);
+        --text: var(--p13);
+        --muted: rgba(11, 19, 32, 0.72);
+        --border: rgba(11, 19, 32, 0.12);
+        --shadow: 0 18px 60px rgba(11, 19, 32, 0.12);
+        --shadow-soft: 0 12px 30px rgba(11, 19, 32, 0.08);
+        --radius: 18px;
+        --radius-lg: 24px;
+        --accent: var(--p3);
+        --accent-ink: var(--p1);
+        --focus: rgba(0, 179, 184, 0.38);
+        --tap: 44px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          "Apple Color Emoji",
+          "Segoe UI Emoji";
+        line-height: 1.5;
+        color: var(--text);
+        background: radial-gradient(900px 600px at 10% 10%, rgba(0, 179, 184, 0.1), transparent 55%),
+          radial-gradient(900px 600px at 90% 0%, rgba(79, 70, 229, 0.1), transparent 55%),
+          radial-gradient(900px 600px at 50% 110%, rgba(255, 122, 24, 0.08), transparent 60%), var(--bg);
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: rgba(0, 179, 184, 0.38);
+        text-underline-offset: 3px;
+      }
+
+      a:hover {
+        text-decoration-color: rgba(0, 179, 184, 0.7);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: var(--surface-solid);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-soft);
+        transform: translateY(-140%);
+        transition: transform 140ms ease;
+        z-index: 1000;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+
+      .container {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+        padding: 0 18px;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(247, 247, 251, 0.6);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(11, 19, 32, 0.08);
+        transition: box-shadow 160ms ease, background-color 160ms ease;
+      }
+
+      .site-header.scrolled {
+        background: rgba(247, 247, 251, 0.92);
+        box-shadow: 0 10px 30px rgba(11, 19, 32, 0.1);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 64px;
+      }
+
+      .brand {
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        text-decoration: none;
+        color: rgba(11, 19, 32, 0.92);
+        padding: 10px 0;
+      }
+
+      .menu-button {
+        display: none;
+        width: var(--tap);
+        height: var(--tap);
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        border: 1px solid rgba(11, 19, 32, 0.12);
+        background: rgba(255, 255, 255, 0.7);
+        box-shadow: 0 10px 26px rgba(11, 19, 32, 0.08);
+        cursor: pointer;
+      }
+
+      .menu-button svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .nav {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .nav a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: var(--tap);
+        padding: 10px 12px;
+        border-radius: 14px;
+        text-decoration: none;
+        border: 1px solid transparent;
+        background: transparent;
+        color: rgba(11, 19, 32, 0.78);
+        font-weight: 750;
+        font-size: 14px;
+        transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+      }
+
+      .nav a:hover {
+        background: rgba(255, 255, 255, 0.8);
+        border-color: rgba(11, 19, 32, 0.1);
+        transform: translateY(-1px);
+      }
+
+      .nav a:active {
+        transform: translateY(0);
+      }
+
+      .nav-overlay {
+        display: none;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: var(--tap);
+        padding: 12px 14px;
+        border-radius: 16px;
+        border: 1px solid rgba(79, 70, 229, 0.22);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.72));
+        color: rgba(11, 19, 32, 0.9);
+        font-weight: 850;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+        box-shadow: 0 12px 26px rgba(11, 19, 32, 0.1);
+        transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        border-color: rgba(0, 102, 255, 0.35);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.78));
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, var(--p4), var(--p2));
+        border-color: rgba(0, 102, 255, 0.24);
+        color: #ffffff;
+      }
+
+      .btn.primary:hover {
+        background: linear-gradient(135deg, var(--p3), var(--p11));
+      }
+
+      main {
+        padding-bottom: 56px;
+      }
+
+      section {
+        scroll-margin-top: 84px;
+      }
+
+      .hero {
+        position: relative;
+        padding: 34px 0 18px;
+        overflow: clip;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: -120px -80px -120px -80px;
+        background: linear-gradient(120deg, var(--p2), var(--p3), var(--p12), var(--p6));
+        background-size: 220% 220%;
+        filter: blur(16px);
+        animation: heroGradient 18s ease-in-out infinite;
+        opacity: 0.62;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(900px 400px at 20% 20%, rgba(255, 255, 255, 0.8), transparent 60%),
+          radial-gradient(700px 380px at 80% 0%, rgba(255, 255, 255, 0.7), transparent 55%);
+        pointer-events: none;
+      }
+
+      @keyframes heroGradient {
+        0% {
+          background-position: 0% 40%;
+        }
+        50% {
+          background-position: 100% 60%;
+        }
+        100% {
+          background-position: 0% 40%;
+        }
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 16px;
+        align-items: stretch;
+      }
+
+      .hero-card {
+        background: var(--surface);
+        border: 1px solid rgba(11, 19, 32, 0.12);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        padding: clamp(18px, 4vw, 30px);
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(34px, 6vw, 62px);
+        letter-spacing: -0.04em;
+        line-height: 1.05;
+      }
+
+      .hero-subtitle {
+        margin: 12px 0 0;
+        font-size: clamp(16px, 2.4vw, 20px);
+        font-weight: 750;
+        color: rgba(11, 19, 32, 0.82);
+      }
+
+      .hero-lead {
+        margin: 12px 0 0;
+        max-width: 70ch;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .cta-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+
+      .notice-card {
+        display: grid;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(11, 19, 32, 0.12);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        padding: clamp(16px, 3vw, 22px);
+      }
+
+      .notice-title {
+        margin: 0;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(11, 19, 32, 0.7);
+        font-weight: 900;
+      }
+
+      .notice-card p {
+        margin: 0;
+        color: rgba(11, 19, 32, 0.72);
+        font-size: 14px;
+      }
+
+      .hook-strip {
+        --hook-accent: var(--p8);
+        position: relative;
+        z-index: 1;
+        margin-top: 14px;
+        padding: 12px 12px 12px 18px;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(11, 19, 32, 0.12);
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 16px 46px rgba(11, 19, 32, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .hook-strip::before {
+        content: "";
+        position: absolute;
+        left: 10px;
+        top: 10px;
+        bottom: 10px;
+        width: 6px;
+        border-radius: 999px;
+        background-color: var(--hook-accent);
+        box-shadow: 0 0 0 4px rgba(11, 19, 32, 0.06);
+        transition: background-color 260ms ease;
+      }
+
+      .hook-text {
+        font-weight: 950;
+        letter-spacing: -0.02em;
+        font-size: 16px;
+        line-height: 1.2;
+        color: rgba(11, 19, 32, 0.92);
+        display: flex;
+        align-items: center;
+        min-height: 2.4em;
+        transition: opacity 260ms ease, transform 260ms ease;
+      }
+
+      .hook-text.is-fading {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      .hook-toggle {
+        min-height: var(--tap);
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--hook-accent);
+        background: rgba(255, 255, 255, 0.75);
+        color: rgba(11, 19, 32, 0.82);
+        font-weight: 850;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: transform 120ms ease, background-color 120ms ease, border-color 120ms ease;
+      }
+
+      .hook-toggle:hover {
+        background: rgba(255, 255, 255, 0.92);
+        border-color: var(--hook-accent);
+        transform: translateY(-1px);
+      }
+
+      .hook-toggle:active {
+        transform: translateY(0);
+      }
+
+      .facts {
+        padding: 8px 0 18px;
+      }
+
+      .facts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .fact {
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(11, 19, 32, 0.12);
+        border-radius: var(--radius);
+        box-shadow: 0 12px 26px rgba(11, 19, 32, 0.06);
+        padding: 14px 16px;
+        display: grid;
+        gap: 4px;
+      }
+
+      .fact-value {
+        font-size: 28px;
+        font-weight: 950;
+        letter-spacing: -0.02em;
+      }
+
+      .fact-label {
+        color: rgba(11, 19, 32, 0.68);
+        font-weight: 750;
+        font-size: 13px;
+      }
+
+      .section {
+        padding: 18px 0;
+      }
+
+      .section-head {
+        display: grid;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        position: relative;
+        padding-left: 14px;
+        padding-bottom: 10px;
+      }
+
+      .section-head h2::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.2em;
+        bottom: 0.6em;
+        width: 5px;
+        border-radius: 999px;
+        background: var(--section-accent, var(--p3));
+      }
+
+      .section-head h2::after {
+        content: "";
+        position: absolute;
+        left: 14px;
+        bottom: 2px;
+        height: 4px;
+        width: min(96px, 55%);
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--section-accent, var(--p3)), transparent);
+        opacity: 0.9;
+      }
+
+      .section-head p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 80ch;
+      }
+
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .tile {
+        --tile-accent: var(--p3);
+        isolation: isolate;
+        position: relative;
+        display: grid;
+        grid-template-columns: 40px 1fr;
+        gap: 12px;
+        padding: 16px;
+        border-radius: var(--radius);
+        border: 1px solid rgba(11, 19, 32, 0.12);
+        background: rgba(255, 255, 255, 0.78);
+        box-shadow: 0 16px 40px rgba(11, 19, 32, 0.08);
+        text-decoration: none;
+        transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+        overflow: hidden;
+      }
+
+      .tile::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        background: linear-gradient(135deg, rgba(0, 102, 255, 0.14), rgba(0, 179, 184, 0.12), rgba(217, 70, 239, 0.1));
+        opacity: 0;
+        transition: opacity 140ms ease;
+        z-index: 0;
+      }
+
+      .tile::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 8px;
+        background: var(--tile-accent);
+        opacity: 0.95;
+        z-index: 0;
+      }
+
+      .tile > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .tile:hover {
+        transform: translateY(-2px);
+        border-color: rgba(11, 19, 32, 0.18);
+        box-shadow: 0 18px 46px rgba(11, 19, 32, 0.1);
+      }
+
+      .tile:hover::before {
+        opacity: 1;
+      }
+
+      .tile:active {
+        transform: translateY(-1px);
+      }
+
+      .tile-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: var(--tile-accent);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+      }
+
+      .tile-icon svg {
+        width: 22px;
+        height: 22px;
+        color: #ffffff;
+      }
+
+      .tile h3 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      .tile p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .panel {
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(11, 19, 32, 0.12);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        padding: clamp(16px, 3vw, 22px);
+      }
+
+      .featured {
+        position: relative;
+        border-radius: var(--radius-lg);
+        padding: 1px;
+        background: var(
+          --featured-gradient,
+          linear-gradient(135deg, rgba(0, 102, 255, 0.55), rgba(255, 59, 92, 0.45), rgba(124, 58, 237, 0.4))
+        );
+        box-shadow: var(--shadow);
+      }
+
+      .featured-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .featured-inner {
+        background: rgba(255, 255, 255, 0.88);
+        border-radius: calc(var(--radius-lg) - 1px);
+        padding: clamp(16px, 3vw, 24px);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 900;
+        color: rgba(11, 19, 32, 0.7);
+      }
+
+      .badge::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--p8);
+        box-shadow: 0 0 0 4px rgba(255, 59, 92, 0.18);
+      }
+
+      .featured h2 {
+        margin: 10px 0 0;
+        font-size: 22px;
+        letter-spacing: -0.02em;
+      }
+
+      .featured p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        max-width: 80ch;
+      }
+
+      .featured-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+
+      .timeline {
+        list-style: none;
+        padding: 0;
+        margin: 12px 0 0;
+        position: relative;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 18px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(180deg, rgba(0, 102, 255, 0.55), rgba(0, 179, 184, 0.45), rgba(217, 70, 239, 0.35));
+        opacity: 0.55;
+        border-radius: 999px;
+      }
+
+      .timeline-item {
+        position: relative;
+        padding-left: 52px;
+        margin: 0 0 14px;
+        --dot-color: var(--p2);
+      }
+
+      .timeline-item:nth-child(even) {
+        --dot-color: var(--p8);
+      }
+
+      .timeline-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: 11px;
+        top: 18px;
+        width: 14px;
+        height: 14px;
+        border-radius: 999px;
+        background: var(--surface-solid);
+        border: 3px solid var(--dot-color);
+        box-shadow: 0 10px 18px rgba(11, 19, 32, 0.1);
+      }
+
+      .timeline-card {
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(11, 19, 32, 0.12);
+        border-left: 6px solid var(--dot-color);
+        border-radius: var(--radius);
+        box-shadow: 0 14px 34px rgba(11, 19, 32, 0.08);
+        padding: 16px;
+      }
+
+      .timeline-title {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 900;
+        letter-spacing: -0.01em;
+      }
+
+      .timeline-text {
+        margin: 10px 0 0;
+        color: var(--muted);
+      }
+
+      .timeline-sources {
+        margin: 10px 0 0;
+        font-size: 12px;
+        color: rgba(11, 19, 32, 0.62);
+      }
+
+      .timeline-sources a {
+        text-decoration: none;
+        border-bottom: 1px solid rgba(0, 179, 184, 0.38);
+      }
+
+      .timeline-sources a:hover {
+        border-bottom-color: rgba(0, 179, 184, 0.7);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 520ms ease, transform 520ms ease;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+      }
+
+      .prose p {
+        margin: 10px 0 0;
+        color: rgba(11, 19, 32, 0.78);
+        max-width: 80ch;
+      }
+
+      .topics {
+        margin: 12px 0 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 10px;
+        color: rgba(11, 19, 32, 0.78);
+      }
+
+      .purpose-list {
+        margin: 12px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+        max-width: 80ch;
+      }
+
+      .purpose-list li {
+        display: grid;
+        grid-template-columns: 18px 1fr;
+        gap: 10px;
+        align-items: start;
+        color: rgba(11, 19, 32, 0.78);
+      }
+
+      .purpose-list li::before {
+        content: "";
+        width: 18px;
+        height: 18px;
+        border-radius: 7px;
+        background: rgba(0, 179, 184, 0.14);
+        border: 1px solid rgba(0, 179, 184, 0.28);
+        margin-top: 2px;
+      }
+
+      form {
+        margin-top: 12px;
+        display: grid;
+        gap: 12px;
+        max-width: 680px;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      label {
+        font-weight: 850;
+        font-size: 14px;
+        color: rgba(11, 19, 32, 0.86);
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px 12px;
+        border-radius: 16px;
+        border: 1px solid rgba(11, 19, 32, 0.14);
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--text);
+        font: inherit;
+        box-shadow: 0 10px 22px rgba(11, 19, 32, 0.06);
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: 3px solid var(--p3);
+        border-color: rgba(0, 179, 184, 0.45);
+        box-shadow: 0 0 0 5px rgba(0, 179, 184, 0.18), 0 10px 22px rgba(11, 19, 32, 0.08);
+      }
+
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .form-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .form-hint {
+        font-size: 13px;
+        color: rgba(11, 19, 32, 0.6);
+      }
+
+      .wave {
+        height: 34px;
+        overflow: hidden;
+        color: var(--wave-color, var(--p3));
+      }
+
+      .wave svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .wave path {
+        fill: currentColor;
+        opacity: 0.16;
+      }
+
+      .wave.flip svg {
+        transform: scaleX(-1);
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 16px;
+        transform: translateX(-50%) translateY(20px);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform 180ms ease, opacity 180ms ease;
+        z-index: 1000;
+        width: min(520px, calc(100% - 24px));
+      }
+
+      .toast[data-open="true"] {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+        pointer-events: auto;
+      }
+
+      .toast-inner {
+        background: rgba(255, 255, 255, 0.94);
+        border: 1px solid rgba(11, 19, 32, 0.14);
+        border-radius: 18px;
+        box-shadow: 0 18px 50px rgba(11, 19, 32, 0.14);
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .toast-text {
+        color: rgba(11, 19, 32, 0.88);
+        font-weight: 750;
+      }
+
+      .toast-close {
+        width: var(--tap);
+        height: var(--tap);
+        border-radius: 14px;
+        border: 1px solid rgba(11, 19, 32, 0.12);
+        background: rgba(255, 255, 255, 0.8);
+        cursor: pointer;
+        font-size: 18px;
+        line-height: 1;
+        display: grid;
+        place-items: center;
+      }
+
+      .site-footer {
+        padding: 28px 0 12px;
+        color: rgba(11, 19, 32, 0.62);
+        font-weight: 700;
+      }
+
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .featured-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 820px) {
+        .menu-button {
+          display: inline-flex;
+        }
+
+        .nav-overlay {
+          display: block;
+          position: fixed;
+          inset: 0;
+          background: rgba(11, 19, 32, 0.32);
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 160ms ease;
+          z-index: 90;
+        }
+
+        body.menu-open .nav-overlay {
+          opacity: 1;
+          pointer-events: auto;
+        }
+
+        .nav {
+          position: fixed;
+          top: 68px;
+          left: 12px;
+          right: 12px;
+          display: grid;
+          gap: 6px;
+          padding: 10px;
+          border-radius: 18px;
+          background: rgba(255, 255, 255, 0.95);
+          border: 1px solid rgba(11, 19, 32, 0.14);
+          box-shadow: 0 18px 60px rgba(11, 19, 32, 0.18);
+          transform: translateY(-10px);
+          opacity: 0;
+          pointer-events: none;
+          z-index: 99;
+        }
+
+        .nav[data-open="true"] {
+          opacity: 1;
+          transform: translateY(0);
+          pointer-events: auto;
+        }
+
+        .nav a {
+          justify-content: flex-start;
+          width: 100%;
+          background: rgba(255, 255, 255, 0.7);
+          border-color: rgba(11, 19, 32, 0.08);
+        }
+
+        .tiles {
+          grid-template-columns: 1fr;
+        }
+
+        .facts-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hook-strip {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .hook-text {
+          min-height: 0;
+        }
+
+        .hook-toggle {
+          width: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .hero::before {
+          animation: none;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+
+        .tile,
+        .btn,
+        .nav a {
+          transition: none;
+        }
+
+        .hook-text {
+          transition: none;
+        }
+
+        .hook-strip::before {
+          transition: none;
+        }
+
+        .hook-toggle {
+          display: none;
+        }
+      }
+    
+    </style>
+  </head>
+  <body data-page="article">
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="index.html">What Happened to Us</a>
+
+        <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Open menu</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <nav class="nav" id="site-nav" aria-label="Article" data-open="false">
+          <a href="index.html">Back to home</a>
+          <a href="#record">Public record</a>
+          <a href="#categories">Land categories</a>
+          <a href="#sources">Sources</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="nav-overlay" id="nav-overlay" hidden></div>
+
+    <main id="content">
+      <section class="hero" aria-label="Article intro">
+        <div class="container hero-inner">
+          <div class="hero-card">
+            <div class="badge" style="margin-bottom: 10px">Land, Missions, and Deals</div>
+            <h1>Rewa: A documented compensation case</h1>
+            <p class="hero-lead">An evidence-led summary of a public audit report describing recorded trespass/damage linked to road works on a freehold parcel held by a church body, and how compensation/acquisition is discussed in that case.</p>
+            <div class="cta-row">
+              <a class="btn" href="index.html#land-missions-deals">Back to the cluster</a>
+              <a class="btn primary" href="index.html#contribute">Contribute documents</a>
+            </div>
+          </div>
+
+          <aside class="notice-card" aria-label="How to verify land stories">
+            <p class="notice-title">How to verify land stories</p>
+            <p>These checks help separate recorded fact from unverified claims.</p>
+            <ul class="topics">
+              <li>Land title records (freehold ownership, or a state lease instrument).</li>
+              <li>iTLTB lease instruments (for iTaukei land) and related schedules/clauses.</li>
+              <li>Court judgments and filed cases (where applicable).</li>
+              <li>Parliamentary records and audit reports.</li>
+              <li>Archival mission records (letters, maps, and property registers).</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <div class="wave" aria-hidden="true" style="--wave-color: var(--p2)">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+          <path d="M0,22 C150,58 350,2 600,30 C850,58 1050,10 1200,36 L1200,60 L0,60 Z"></path>
+        </svg>
+      </div>
+
+
+      <div class="wave flip" aria-hidden="true" style="--wave-color: var(--p7)">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+          <path d="M0,22 C150,58 350,2 600,30 C850,58 1050,10 1200,36 L1200,60 L0,60 Z"></path>
+        </svg>
+      </div>
+
+      <section id="record" class="section" aria-label="What the public record says" style="--section-accent: var(--p7)">
+        <div class="container">
+          <div class="panel prose">
+            <div class="section-head">
+              <h2>What the public record says</h2>
+              <p>We summarise what is described in the linked report (and encourage reading it directly).</p>
+            </div>
+            <p>According to the Office of the Auditor-General (OAG) follow-up audit on the management of the Land Reform Program, one documented case concerns road works affecting a parcel identified as <strong>Lot 2 DP7048</strong>. The report describes the land as <strong>freehold</strong> belonging to the Roman Catholic Church, and discusses compensation and acquisition steps in response to the recorded impacts.</p><p><strong>Key detail (report wording):</strong> “trespass/damage to freehold land belonging to the Roman Catholic Church” — Lot 2 DP7048; compensation is discussed in the same case context.</p><p>We present this as a public-record example of why documentation matters: even when a matter is not disputed, clear references (like lot numbers and land category) make it possible for communities, officials, and researchers to verify what happened and what actions were taken.</p>
+          </div>
+        </div>
+      </section>
+      <div class="wave flip" aria-hidden="true" style="--wave-color: var(--p2)">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+          <path d="M0,22 C150,58 350,2 600,30 C850,58 1050,10 1200,36 L1200,60 L0,60 Z"></path>
+        </svg>
+      </div>
+
+      <section id="categories" class="section" aria-label="Land categories explainer" style="--section-accent: var(--p2)">
+        <div class="container">
+          <div class="panel prose">
+            <div class="section-head">
+              <h2>What this shows about land categories (freehold/state/iTaukei land)</h2>
+              <p>A short, non-technical guide to the words that appear in records.</p>
+            </div>
+            <p>Land stories often become confusing because different land categories follow different rules. The same place name can have very different legal meanings depending on the underlying title and lease.</p><ul class="topics"><li><strong>Freehold:</strong> Land held under private ownership. Records often reference a lot number and plan (e.g., DP numbers).</li><li><strong>State land:</strong> Land administered by government, sometimes leased to individuals or organisations under a lease instrument.</li><li><strong>iTaukei land:</strong> Communally owned land administered through formal processes; lease instruments and schedules are key documents.</li></ul><p>When sources don’t specify the land category, we treat claims as uncertain and ask for the underlying documents.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="wave" aria-hidden="true" style="--wave-color: var(--p12)">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none" focusable="false" aria-hidden="true">
+          <path d="M0,22 C150,58 350,2 600,30 C850,58 1050,10 1200,36 L1200,60 L0,60 Z"></path>
+        </svg>
+      </div>
+
+      <section id="sources" class="section" aria-label="Sources" style="--section-accent: var(--p12)">
+        <div class="container">
+          <div class="panel prose">
+            <div class="section-head">
+              <h2>Sources</h2>
+              <p>Links for verification and further reading.</p>
+            </div>
+            <ul class="topics">
+              <li><a href="https://www.oag.gov.fj/wp-content/uploads/2019/03/2017-Land-Management-Reform-Follow-Up-Report.pdf" target="_blank" rel="noopener noreferrer">Office of the Auditor-General: Follow-up Audit on Management of the Land Reform Program (PDF)</a></li>
+            </ul>
+            <div class="cta-row" style="margin-top: 18px">
+              <a class="btn" href="index.html">Back to home</a>
+              <a class="btn primary" href="index.html#contribute">Share documents</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="container">What Happened to Us — Built for community learning.</div>
+      </footer>
+    </main>
+
+    <script>
+      (() => {
+        const header = document.querySelector("[data-header]");
+        const menuButton = document.getElementById("menu-button");
+        const nav = document.getElementById("site-nav");
+        const overlay = document.getElementById("nav-overlay");
+
+        const onScroll = () => {
+          header?.classList.toggle("scrolled", window.scrollY > 8);
+        };
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        const setMenuOpen = (open) => {
+          if (!menuButton || !nav || !overlay) return;
+          menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+          nav.dataset.open = open ? "true" : "false";
+          document.body.classList.toggle("menu-open", open);
+          overlay.hidden = !open;
+        };
+
+        if (menuButton && nav && overlay) {
+          menuButton.addEventListener("click", () => {
+            const open = menuButton.getAttribute("aria-expanded") === "true";
+            setMenuOpen(!open);
+          });
+
+          overlay.addEventListener("click", () => setMenuOpen(false));
+
+          window.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") setMenuOpen(false);
+          });
+
+          nav.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => setMenuOpen(false));
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

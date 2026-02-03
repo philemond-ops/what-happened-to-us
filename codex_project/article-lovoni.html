@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lovoni (Ovalau): Betrayal, Captivity, Survival — Let Us Remember</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f4f1;
+        --surface: #ffffff;
+        --surface-2: #fbfaf8;
+        --text: #151515;
+        --muted: rgba(21, 21, 21, 0.7);
+        --border: rgba(21, 21, 21, 0.12);
+        --shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+        --radius: 16px;
+        --accent: #0f6b4d;
+        --accent-ink: #0a3f2d;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          "Apple Color Emoji",
+          "Segoe UI Emoji";
+        line-height: 1.5;
+        color: var(--text);
+        background: radial-gradient(900px 600px at 10% 10%, rgba(15, 107, 77, 0.08), transparent 60%),
+          radial-gradient(900px 600px at 90% 0%, rgba(13, 86, 128, 0.08), transparent 55%),
+          var(--bg);
+      }
+
+      a {
+        color: inherit;
+        text-decoration-color: rgba(15, 107, 77, 0.35);
+        text-underline-offset: 3px;
+      }
+
+      a:hover {
+        text-decoration-color: rgba(15, 107, 77, 0.6);
+      }
+
+      .skip-link {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        transform: translateY(-140%);
+        transition: transform 120ms ease;
+        z-index: 10;
+      }
+
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+
+      .container {
+        width: min(1040px, 100%);
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: rgba(246, 244, 241, 0.8);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(21, 21, 21, 0.08);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 0;
+      }
+
+      .brand {
+        font-weight: 750;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+        color: var(--accent-ink);
+      }
+
+      .nav {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav a {
+        text-decoration: none;
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid transparent;
+        color: rgba(21, 21, 21, 0.78);
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .nav a:hover {
+        border-color: rgba(21, 21, 21, 0.1);
+        background: rgba(255, 255, 255, 0.55);
+      }
+
+      .kicker {
+        margin: 0 0 6px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(21, 21, 21, 0.6);
+        font-weight: 750;
+      }
+
+      .title {
+        margin: 0;
+        font-size: clamp(30px, 5vw, 52px);
+        letter-spacing: -0.02em;
+      }
+
+      .lead {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 18px;
+        max-width: 70ch;
+      }
+
+      main {
+        padding: 28px 0 54px;
+      }
+
+      article {
+        margin-top: 6px;
+      }
+
+      section {
+        scroll-margin-top: 90px;
+      }
+
+      .hero-card {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.72));
+        border: 1px solid rgba(21, 21, 21, 0.1);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: clamp(18px, 4vw, 28px);
+      }
+
+      .content-note {
+        margin: 14px 0 0;
+        padding: 12px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(146, 88, 0, 0.22);
+        background: rgba(146, 88, 0, 0.08);
+        color: rgba(88, 50, 0, 0.92);
+        font-size: 14px;
+        max-width: 78ch;
+      }
+
+      .section {
+        margin-top: 18px;
+        background: var(--surface);
+        border: 1px solid rgba(21, 21, 21, 0.1);
+        border-radius: var(--radius);
+        padding: clamp(18px, 4vw, 24px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+      }
+
+      .section h2 {
+        margin: 0;
+        font-size: 20px;
+        letter-spacing: -0.01em;
+      }
+
+      .section h3 {
+        margin: 18px 0 0;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      .prose {
+        max-width: 78ch;
+      }
+
+      .prose p {
+        margin: 12px 0 0;
+        color: rgba(21, 21, 21, 0.78);
+      }
+
+      .figure {
+        margin: 16px 0 0;
+      }
+
+      .figure img {
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+        border: 1px solid rgba(21, 21, 21, 0.12);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+        background: var(--surface-2);
+      }
+
+      figcaption {
+        margin: 10px 0 0;
+        font-size: 13px;
+        color: rgba(21, 21, 21, 0.62);
+      }
+
+      ul.links {
+        margin: 12px 0 0;
+        padding-left: 18px;
+        display: grid;
+        gap: 10px;
+        color: rgba(21, 21, 21, 0.78);
+      }
+
+      .site-footer {
+        margin-top: 22px;
+        padding: 28px 0 34px;
+        border-top: 1px solid rgba(21, 21, 21, 0.08);
+        color: rgba(21, 21, 21, 0.65);
+        font-size: 14px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Back to home">Let Us Remember</a>
+        <nav class="nav" aria-label="Article">
+          <a href="index.html">Back to home</a>
+          <a href="#where">Where is Lovoni?</a>
+          <a href="#1871">1871</a>
+          <a href="#labour">Forced labour</a>
+          <a href="#why">Why it matters</a>
+          <a href="#sources">Sources</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="content">
+      <div class="container">
+        <article aria-label="Lovoni article">
+          <header class="hero-card">
+            <p class="kicker">Discussion &amp; Discovery • Featured story</p>
+            <h1 class="title">Lovoni (Ovalau): Betrayal, Captivity, Survival</h1>
+            <p class="lead">
+              A careful overview of widely shared accounts about Lovoni, Ovalau—written for learning, remembrance, and
+              healing.
+            </p>
+            <p class="content-note"><strong>Content note:</strong> This article discusses violence and forced labour.</p>
+          </header>
+
+          <section class="section" aria-label="Opening image">
+            <figure class="figure">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Island%20of%20Ovalau%2C%20Fiji%2C%201861.jpg"
+                alt="Island of Ovalau, Fiji (1861) from a historical image."
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Island of Ovalau, Fiji (1861). Wikimedia Commons —
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Island_of_Ovalau,_Fiji,_1861.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >file page</a
+                >.
+              </figcaption>
+            </figure>
+
+            <div class="prose">
+              <p>
+                This page is meant to be read alongside the sources linked at the end. Where details can be uncertain,
+                disputed, or incomplete, the wording uses phrases like “accounts describe” and “sources report,” and we
+                avoid treating a single retelling as the whole truth.
+              </p>
+            </div>
+          </section>
+
+          <section id="where" class="section" aria-label="Where is Lovoni">
+            <h2>Where is Lovoni?</h2>
+            <div class="prose">
+              <p>
+                Lovoni is a village in the interior of Ovalau, an island in Fiji’s Lomaiviti group. Ovalau also
+                includes Levuka, a coastal town that became a major centre during the colonial era. Lovoni’s inland
+                setting—ridges, valleys, and steep paths—shaped movement, defence, and the daily rhythms of community
+                life.
+              </p>
+              <p>
+                When we talk about “history,” we are often talking about more than dates. We are talking about land,
+                relationships, and the way power can change what is possible for ordinary people.
+              </p>
+            </div>
+            <figure class="figure">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Lovoni%20village.jpg"
+                alt="Lovoni village in Ovalau, Fiji."
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Lovoni village. Wikimedia Commons —
+                <a href="https://commons.wikimedia.org/wiki/File:Lovoni_village.jpg" target="_blank" rel="noopener noreferrer"
+                  >file page</a
+                >
+                (listed as public domain on Wikimedia Commons).
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="1871" class="section" aria-label="What happened in 1871">
+            <h2>What happened in 1871? (Betrayal and capture)</h2>
+            <div class="prose">
+              <p>
+                Accounts of Lovoni’s “dark history” frequently focus on 1871. In these retellings, conflict ends with
+                the Lovoni people being captured. Some versions emphasise betrayal—describing a moment when people were
+                persuaded to surrender or trust an offer of safety, and were then taken as captives.
+              </p>
+              <p>
+                Because this history is painful, and because it has been passed down through both oral memory and
+                written records, details can differ between sources. This project aims to hold that complexity with
+                care: to learn what happened without flattening people into a single story.
+              </p>
+            </div>
+            <figure class="figure">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Native%20mountaineers%20in%20Ovalau%2C%201861.jpg"
+                alt="Native mountaineers in Ovalau (1861), a historical image."
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Native mountaineers in Ovalau (1861). Wikimedia Commons —
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Native_mountaineers_in_Ovalau,_1861.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >file page</a
+                >.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="labour" class="section" aria-label="Sale and forced labour">
+            <h2>Sale and forced labour (what sources report)</h2>
+            <div class="prose">
+              <p>
+                In some accounts, Lovoni’s capture is followed by descriptions of people being “sold” and made to work
+                under coercive conditions. Because the words we use matter, we treat this carefully: different sources
+                may use different terms, and the realities of captivity, transfer, and forced labour can be described
+                in more than one way.
+              </p>
+              <p>
+                For broader context, summaries of Fiji’s 19th-century history discuss labour demands and colonial-era
+                systems that shaped who held power and who did not. A period newspaper text sometimes cited in
+                discussions of plantation life (“A Fijian Planter’s Confessions”, via Trove) can also be read as a
+                primary source—valuable, but also biased, and requiring critical reading.
+              </p>
+              <p>
+                As this website grows, we can strengthen this section by adding direct quotations, clarifying what is
+                well-supported across multiple sources, and clearly marking what remains uncertain.
+              </p>
+            </div>
+            <figure class="figure">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Levuka%2C%20Fiji%2C%20ca.%201883%20-%20photographer%20unknown%20%285371307731%29.jpg"
+                alt="Levuka, Fiji, circa 1883, photographed from the waterfront."
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                Levuka, Fiji (ca. 1883, photographer unknown). Wikimedia Commons —
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Levuka,_Fiji,_ca._1883_-_photographer_unknown_(5371307731).jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >file page</a
+                >.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section id="why" class="section" aria-label="Why it matters today">
+            <h2>Why it matters today (remembrance and healing)</h2>
+            <div class="prose">
+              <p>
+                The Lovoni story matters because it names a pattern that many communities recognise: the experience of
+                violence, loss of freedom, and long after-effects that do not end when the event ends. Remembering can
+                be a form of respect—especially when we centre consent, accuracy, and the voices of those most
+                affected.
+              </p>
+              <p>
+                Education can support healing when it is done with care. That means acknowledging harm without
+                sensationalising it, and recognising survival without romanticising it. It also means making room for
+                community-led correction: if something is wrong or incomplete, we should be able to change it.
+              </p>
+              <p>
+                If you have corrections, additional context, or guidance on what should (or should not) be shared,
+                please use the Contribute section on the home page.
+              </p>
+            </div>
+          </section>
+
+          <section id="sources" class="section" aria-label="Sources and image credits">
+            <h2>Sources &amp; image credits</h2>
+            <div class="prose">
+              <p>These links are provided for further reading and for verifying details in this draft summary.</p>
+            </div>
+
+            <h3>Sources</h3>
+            <ul class="links">
+              <li>
+                <a href="https://www.fijitimes.com.fj/lovonis-dark-history/" target="_blank" rel="noopener noreferrer"
+                  >“Lovoni's dark history” (The Fiji Times)</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.fbcnews.com.fj/news/lovoni-people-relays-story-of-suffering/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >“Lovoni people relays story of suffering” (FBC News)</a
+                >
+              </li>
+              <li>
+                <a href="https://en.wikipedia.org/wiki/History_of_Fiji" target="_blank" rel="noopener noreferrer"
+                  >Wikipedia: History of Fiji</a
+                >
+                (use as a high-level overview; cross-check specific claims)
+              </li>
+              <li>
+                <a href="https://trove.nla.gov.au/newspaper/article/1296116" target="_blank" rel="noopener noreferrer"
+                  >Trove: “A FIJIAN PLANTER’S CONFESSIONS”</a
+                >
+                (historical newspaper source; read critically for perspective and bias)
+              </li>
+            </ul>
+
+            <h3>Images (Wikimedia Commons)</h3>
+            <ul class="links">
+              <li>
+                <a href="https://commons.wikimedia.org/wiki/File:Lovoni_village.jpg" target="_blank" rel="noopener noreferrer"
+                  >Lovoni village.jpg</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Island_of_Ovalau,_Fiji,_1861.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Island of Ovalau, Fiji, 1861.jpg</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Native_mountaineers_in_Ovalau,_1861.jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Native mountaineers in Ovalau, 1861.jpg</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Levuka,_Fiji,_ca._1883_-_photographer_unknown_(5371307731).jpg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Levuka, Fiji, ca. 1883 - photographer unknown (5371307731).jpg</a
+                >
+              </li>
+            </ul>
+          </section>
+
+          <footer class="site-footer">
+            Built for community learning.
+          </footer>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>
